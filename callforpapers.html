@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Call for Papers | Industry 5.0 Conference</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Work+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --accent: #d4af37;
+            --accent-light: #f0e68c;
+            --text: #2d2d2d;
+            --text-light: #666;
+            --bg: #fafafa;
+            --white: #ffffff;
+            --shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --gradient-hero: linear-gradient(135deg, #16213e 0%, #1a1a2e 100%);
+            --glass: rgba(255, 255, 255, 0.95);
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: opacity, transform;
+        }
+
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: var(--bg);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+            transition: box-shadow 0.3s ease;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0.15rem;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+
+        .nav-links>li {
+            position: relative;
+        }
+
+        .nav-links>li>a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0.7rem;
+            border-radius: 6px;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-links>li>a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links>li>a:hover {
+            color: var(--accent);
+            background: rgba(212, 175, 55, 0.06);
+        }
+
+        .nav-links>li>a:hover::after {
+            width: 60%;
+        }
+
+        .dropdown-arrow {
+            font-size: 0.6rem;
+            transition: transform 0.3s ease;
+            opacity: 0.6;
+        }
+
+        .has-dropdown:hover .dropdown-arrow {
+            transform: rotate(180deg);
+            opacity: 1;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(8px);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(212, 175, 55, 0.1);
+            border-top: 3px solid var(--accent);
+            padding: 0.5rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            list-style: none;
+            z-index: 1001;
+        }
+
+        .has-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-menu li {
+            padding: 0;
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 0.65rem 1.4rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .dropdown-menu li a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 60%;
+            background: var(--accent);
+            border-radius: 0 3px 3px 0;
+            transition: width 0.25s ease;
+        }
+
+        .dropdown-menu li a:hover {
+            background: rgba(212, 175, 55, 0.08);
+            color: var(--accent);
+            padding-left: 1.7rem;
+        }
+
+        .dropdown-menu li a:hover::before {
+            width: 3px;
+        }
+
+        .nav-register-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), #c9a227);
+            color: var(--primary) !important;
+            padding: 0.6rem 1.4rem !important;
+            border-radius: 50px;
+            font-weight: 700 !important;
+            font-size: 0.82rem !important;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 15px rgba(212, 175, 55, 0.35);
+            transition: all 0.3s ease !important;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .nav-register-btn::after {
+            display: none !important;
+        }
+
+        .nav-register-btn:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
+            background: linear-gradient(135deg, #e0bc3f, var(--accent)) !important;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            width: 26px;
+            height: 2.5px;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        @media (max-width: 1100px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(15px);
+                -webkit-backdrop-filter: blur(15px);
+                flex-direction: column;
+                gap: 0;
+                padding: 1.5rem 2rem;
+                transform: translateX(100%);
+                transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+                overflow-y: auto;
+                align-items: stretch;
+            }
+
+            .nav-links.active {
+                transform: translateX(0);
+            }
+
+            .nav-links>li>a {
+                font-size: 1rem;
+                padding: 0.85rem 1rem;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+                border-radius: 0;
+            }
+
+            .dropdown-menu {
+                position: static;
+                transform: none;
+                box-shadow: none;
+                border-top: none;
+                border-radius: 0;
+                background: rgba(250, 248, 240, 0.6);
+                min-width: 100%;
+                padding: 0;
+                max-height: 0;
+                overflow: hidden;
+                opacity: 1;
+                visibility: visible;
+                transition: max-height 0.35s ease, padding 0.35s ease;
+            }
+
+            .has-dropdown.open .dropdown-menu {
+                max-height: 500px;
+                padding: 0.3rem 0;
+            }
+
+            .dropdown-menu li a {
+                padding: 0.7rem 1rem 0.7rem 2.2rem;
+                font-size: 0.95rem;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+            }
+
+            .has-dropdown:hover .dropdown-menu {
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+            }
+
+            .nav-links>li:last-child {
+                margin-top: 0.5rem;
+            }
+
+            .nav-register-btn {
+                text-align: center;
+                padding: 0.9rem 1.4rem !important;
+                font-size: 0.95rem !important;
+                border-radius: 50px;
+            }
+        }
+
+        /* Page Hero */
+        .page-hero {
+            padding: 140px 2rem 60px;
+            background: var(--gradient-hero);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+        }
+
+        .page-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, #fff 0%, #f0e68c 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-hero p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.15rem;
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Content Container */
+        .page-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Section Styles */
+        .section-header {
+            margin-bottom: 3rem;
+        }
+
+        .section-label {
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+        }
+
+        /* Tabbed Themes */
+        .tabs-container {
+            margin-top: 2rem;
+        }
+
+        .tab-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            padding: 0.65rem 1.3rem;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            background: var(--white);
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--accent), #c9a227);
+            color: var(--primary);
+            border-color: var(--accent);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeTab 0.4s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeTab {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tab-panel ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .tab-panel ul li {
+            padding: 0.85rem 1.2rem;
+            background: var(--white);
+            border-radius: 10px;
+            border-left: 3px solid var(--accent);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: all 0.25s ease;
+        }
+
+        .tab-panel ul li:hover {
+            transform: translateX(6px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left-color: var(--primary);
+        }
+
+        .themes-note {
+            margin-top: 2rem;
+            padding: 1.2rem 1.5rem;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(212, 175, 55, 0.03));
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .themes-note strong {
+            color: var(--primary);
+        }
+
+        /* Submission Section */
+        .submission-section {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 2px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .submission-box {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .submission-box h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .submission-box p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .submission-box a.email-link {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .payment-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .payment-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .benefits-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .benefit-chip {
+            padding: 0.6rem 1.2rem;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .social-links {
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: var(--white);
+            text-decoration: none;
+            margin: 0 0.5rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+        }
+
+        footer p {
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .page-content {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav id="mainNav">
+        <div class="nav-container">
+            <a href="final.html" class="logo">JAI HIND COLLEGE</a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="final.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Conference <span class="dropdown-arrow">&#9662;</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="callforpapers.html">Call for Papers</a></li>
+                        <li><a href="speakers.html">Speakers</a></li>
+                        <li><a href="workshop.html">Workshops</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="#">Registration <span class="dropdown-arrow">&#9662;</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="submission.html">Submission Process</a></li>
+                        <li><a href="submission.html#publications">Publications</a></li>
+                    </ul>
+                </li>
+                <li><a href="committees.html">Committees</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Experience Mumbai <span class="dropdown-arrow">&#9662;</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="galadinner.html">Gala Dinner</a></li>
+                        <li><a href="final.html#venue">Travel &amp; Stay</a></li>
+                    </ul>
+                </li>
+                <li><a href="final.html#contact">Contact</a></li>
+                <li><a href="final.html#registration" class="nav-register-btn">Register Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <h1>Call for Papers</h1>
+        <p>Submit your research on Industry 5.0: Governance, Technology &amp; Sustainability</p>
+    </section>
+
+    <!-- Main Content -->
+    <div class="page-content">
+
+        <!-- Themes Section -->
+        <section id="themes">
+            <div class="section-header">
+                <div class="section-label">Sub-themes</div>
+                <h2 class="section-title">Conference Themes</h2>
+                <p class="section-description">Industry 5.0: Governance, Technology and Sustainability</p>
+            </div>
+            <div class="tabs-container">
+                <div class="tab-buttons" id="themeTabs">
+                    <button class="tab-btn active" data-tab="ai">AI &amp; Digital Transformation</button>
+                    <button class="tab-btn" data-tab="sustainability">Sustainability</button>
+                    <button class="tab-btn" data-tab="entrepreneurship">Entrepreneurship</button>
+                    <button class="tab-btn" data-tab="finance">Finance &amp; FinTech</button>
+                    <button class="tab-btn" data-tab="education">Education</button>
+                    <button class="tab-btn" data-tab="leadership">Leadership</button>
+                </div>
+                <div class="tab-panel active" id="tab-ai">
+                    <ul>
+                        <li>Role of AI and data analytics in management decisions</li>
+                        <li>Digital business models and Industry 5.0 applications</li>
+                        <li>Ethical and responsible use of AI in organizations</li>
+                        <li>AI for improving productivity and customer experience</li>
+                    </ul>
+                </div>
+                <div class="tab-panel" id="tab-sustainability">
+                    <ul>
+                        <li>Corporate sustainability and green business practices</li>
+                        <li>ESG reporting and integrated governance</li>
+                        <li>Circular economy and waste reduction strategies</li>
+                        <li>Sustainable supply chains and ethical operations</li>
+                    </ul>
+                </div>
+                <div class="tab-panel" id="tab-entrepreneurship">
+                    <ul>
+                        <li>Start-up ecosystems and innovation-driven growth</li>
+                        <li>Social and green entrepreneurship models</li>
+                        <li>Women and youth-led enterprises in the digital era</li>
+                        <li>Public policies supporting new-age entrepreneurs</li>
+                    </ul>
+                </div>
+                <div class="tab-panel" id="tab-finance">
+                    <ul>
+                        <li>Digital payments, blockchain and FinTech innovations</li>
+                        <li>Sustainable finance and ESG investing</li>
+                        <li>Financial inclusion through technology</li>
+                        <li>AI applications in finance and risk assessment</li>
+                    </ul>
+                </div>
+                <div class="tab-panel" id="tab-education">
+                    <ul>
+                        <li>New teaching methods for entrepreneurship and AI</li>
+                        <li>Preparing students for sustainable careers</li>
+                        <li>Industry-academia collaboration for innovation</li>
+                        <li>Lifelong learning in the digital age</li>
+                    </ul>
+                </div>
+                <div class="tab-panel" id="tab-leadership">
+                    <ul>
+                        <li>Human-machine collaboration and future skills</li>
+                        <li>Leadership styles for digital transformation</li>
+                        <li>Building resilient and inclusive workplaces</li>
+                        <li>Ethics, empathy and social responsibility in leadership</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="themes-note">
+                <strong>Submissions addressing related dimensions aligned with the central theme are also
+                    welcome.</strong>
+            </div>
+        </section>
+
+        <!-- Submission Guidelines -->
+        <section class="submission-section">
+            <div class="section-header">
+                <div class="section-label">How to Submit</div>
+                <h2 class="section-title">Submission Guidelines</h2>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-chip">✓ Scopus indexed publication</div>
+                <div class="benefit-chip">✓ ABDC ranked journal consideration</div>
+                <div class="benefit-chip">✓ Hybrid format participation</div>
+                <div class="benefit-chip">✓ Paper development workshop</div>
+                <div class="benefit-chip">✓ Certificate of participation</div>
+            </div>
+
+            <div class="submission-box">
+                <h4>Email for Abstract &amp; Full Paper Submission</h4>
+                <p><strong>Email:</strong> <a href="mailto:jhc.conference2026@jaihindcollege.edu.in"
+                        class="email-link">jhc.conference2026@jaihindcollege.edu.in</a></p>
+                <p>Include complete author details: name, institutional affiliation, designation, contact information,
+                    and title of submission.</p>
+            </div>
+
+            <div class="submission-box">
+                <h4>Payment Information</h4>
+                <p>Complete your registration through the secure payment gateway. Platform supports net banking,
+                    debit/credit cards, and UPI.</p>
+                <a href="https://forms.eduqfix.com/sindseminarform/add?formType=056302374354386675" target="_blank"
+                    class="payment-btn">Proceed to Payment Portal</a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">JAI HIND COLLEGE</div>
+        <p>Empowered Autonomous Status | NAAC A Grade</p>
+        <div class="social-links">
+            <a href="#">LinkedIn</a>
+            <a href="#">Twitter</a>
+            <a href="#">Facebook</a>
+        </div>
+        <p>&copy; 2026 International Conference on Industry 5.0. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Mobile dropdown toggle
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const parentLi = link.closest('.has-dropdown');
+                if (parentLi && window.innerWidth <= 1100) {
+                    if (link.parentElement === parentLi) {
+                        e.preventDefault();
+                        document.querySelectorAll('.has-dropdown.open').forEach(dd => {
+                            if (dd !== parentLi) dd.classList.remove('open');
+                        });
+                        parentLi.classList.toggle('open');
+                        return;
+                    }
+                }
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+                document.querySelectorAll('.has-dropdown.open').forEach(dd => dd.classList.remove('open'));
+            });
+        });
+
+        // Scroll shadow
+        const mainNav = document.getElementById('mainNav');
+        window.addEventListener('scroll', () => {
+            mainNav.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Tab Switching
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabPanels.forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Intersection Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.tab-panel, .submission-box, .section-header').forEach(el => {
+            el.classList.add('fade-in-section');
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>

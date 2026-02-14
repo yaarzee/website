@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission Process & Publications | Industry 5.0 Conference</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Work+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --accent: #d4af37;
+            --accent-light: #f0e68c;
+            --text: #2d2d2d;
+            --text-light: #666;
+            --bg: #fafafa;
+            --white: #ffffff;
+            --shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --gradient-hero: linear-gradient(135deg, #16213e 0%, #1a1a2e 100%);
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: opacity, transform;
+        }
+
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: var(--bg);
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+            transition: box-shadow 0.3s ease;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0.15rem;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+
+        .nav-links>li {
+            position: relative;
+        }
+
+        .nav-links>li>a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0.7rem;
+            border-radius: 6px;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-links>li>a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links>li>a:hover {
+            color: var(--accent);
+            background: rgba(212, 175, 55, 0.06);
+        }
+
+        .nav-links>li>a:hover::after {
+            width: 60%;
+        }
+
+        .dropdown-arrow {
+            font-size: 0.6rem;
+            transition: transform 0.3s ease;
+            opacity: 0.6;
+        }
+
+        .has-dropdown:hover .dropdown-arrow {
+            transform: rotate(180deg);
+            opacity: 1;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(8px);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(212, 175, 55, 0.1);
+            border-top: 3px solid var(--accent);
+            padding: 0.5rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            list-style: none;
+            z-index: 1001;
+        }
+
+        .has-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 0.65rem 1.4rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .dropdown-menu li a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 60%;
+            background: var(--accent);
+            border-radius: 0 3px 3px 0;
+            transition: width 0.25s ease;
+        }
+
+        .dropdown-menu li a:hover {
+            background: rgba(212, 175, 55, 0.08);
+            color: var(--accent);
+            padding-left: 1.7rem;
+        }
+
+        .dropdown-menu li a:hover::before {
+            width: 3px;
+        }
+
+        .nav-register-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), #c9a227);
+            color: var(--primary) !important;
+            padding: 0.6rem 1.4rem !important;
+            border-radius: 50px;
+            font-weight: 700 !important;
+            font-size: 0.82rem !important;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 15px rgba(212, 175, 55, 0.35);
+            transition: all 0.3s ease !important;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .nav-register-btn::after {
+            display: none !important;
+        }
+
+        .nav-register-btn:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
+            background: linear-gradient(135deg, #e0bc3f, var(--accent)) !important;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            width: 26px;
+            height: 2.5px;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        @media (max-width: 1100px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                gap: 0;
+                padding: 1.5rem 2rem;
+                transform: translateX(100%);
+                transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+                overflow-y: auto;
+                align-items: stretch;
+            }
+
+            .nav-links.active {
+                transform: translateX(0);
+            }
+
+            .nav-links>li>a {
+                font-size: 1rem;
+                padding: 0.85rem 1rem;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+                border-radius: 0;
+            }
+
+            .dropdown-menu {
+                position: static;
+                transform: none;
+                box-shadow: none;
+                border-top: none;
+                border-radius: 0;
+                background: rgba(250, 248, 240, 0.6);
+                min-width: 100%;
+                padding: 0;
+                max-height: 0;
+                overflow: hidden;
+                opacity: 1;
+                visibility: visible;
+                transition: max-height 0.35s ease, padding 0.35s ease;
+            }
+
+            .has-dropdown.open .dropdown-menu {
+                max-height: 500px;
+                padding: 0.3rem 0;
+            }
+
+            .dropdown-menu li a {
+                padding: 0.7rem 1rem 0.7rem 2.2rem;
+                font-size: 0.95rem;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+            }
+
+            .has-dropdown:hover .dropdown-menu {
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+            }
+
+            .nav-links>li:last-child {
+                margin-top: 0.5rem;
+            }
+
+            .nav-register-btn {
+                text-align: center;
+                padding: 0.9rem 1.4rem !important;
+                font-size: 0.95rem !important;
+            }
+        }
+
+        /* ===== PAGE HERO ===== */
+        .page-hero {
+            padding: 140px 2rem 60px;
+            background: var(--gradient-hero);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+        }
+
+        .page-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, #fff 0%, #f0e68c 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-hero p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.15rem;
+            position: relative;
+            z-index: 1;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* ===== CONTENT ===== */
+        .page-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-label {
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .section-description {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            max-width: 600px;
+        }
+
+        /* ===== 1. SUBMISSION GUIDELINES — CARD UI ===== */
+        .guidelines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .guideline-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s ease;
+        }
+
+        .guideline-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), #c9a227);
+        }
+
+        .guideline-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .guideline-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.05));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+        }
+
+        .guideline-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--accent);
+        }
+
+        .guideline-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+        }
+
+        .guideline-card .value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .guideline-card p {
+            font-size: 0.88rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* ===== 2. HORIZONTAL TIMELINE ===== */
+        .timeline-section {
+            margin: 4rem 0;
+        }
+
+        .timeline-horizontal {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            position: relative;
+            padding: 0 1rem;
+        }
+
+        .timeline-horizontal::before {
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: 5%;
+            right: 5%;
+            height: 3px;
+            background: linear-gradient(90deg,
+                    var(--accent) 0%,
+                    rgba(212, 175, 55, 0.4) 50%,
+                    rgba(212, 175, 55, 0.15) 100%);
+            border-radius: 3px;
+        }
+
+        .timeline-step {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 3px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+            transition: all 0.35s ease;
+        }
+
+        .timeline-step:hover .step-number {
+            background: linear-gradient(135deg, var(--accent), #c9a227);
+            color: var(--white);
+            transform: scale(1.15);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .step-label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .step-desc {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            max-width: 120px;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-horizontal {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0;
+                padding-left: 3rem;
+            }
+
+            .timeline-horizontal::before {
+                top: 0;
+                bottom: 0;
+                left: 28px;
+                right: auto;
+                width: 3px;
+                height: 100%;
+            }
+
+            .timeline-step {
+                flex-direction: row;
+                text-align: left;
+                gap: 1rem;
+                padding: 1rem 0;
+            }
+
+            .step-number {
+                width: 48px;
+                height: 48px;
+                min-width: 48px;
+                margin-bottom: 0;
+            }
+
+            .step-desc {
+                max-width: none;
+            }
+        }
+
+        /* ===== 3. IMPORTANT DATES + FEES — HIGH CONTRAST ===== */
+        .dates-fees-section {
+            background: var(--primary);
+            color: var(--white);
+            padding: 5rem 2rem;
+            margin: 0 -2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dates-fees-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+        }
+
+        .dates-fees-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dates-fees-section .section-label {
+            color: var(--accent);
+        }
+
+        .dates-fees-section .section-title {
+            color: var(--white);
+        }
+
+        .dates-fees-section .section-description {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Dates Grid */
+        .dates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin: 2rem 0 3.5rem;
+        }
+
+        .date-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 14px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .date-card:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .date-card .date-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.5rem;
+        }
+
+        .date-card .date-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--accent);
+        }
+
+        .date-card.highlight-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+            border-color: var(--accent);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .date-card.highlight-card .date-value {
+            color: var(--accent-light);
+            font-size: 1.5rem;
+        }
+
+        /* Fee Table */
+        .fee-table-wrapper {
+            margin-top: 2rem;
+        }
+
+        .fee-table-wrapper h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .fee-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 16px;
+            overflow: hidden;
+            font-size: 0.95rem;
+        }
+
+        .fee-table thead th {
+            background: linear-gradient(135deg, var(--accent), #c9a227);
+            color: var(--primary);
+            padding: 1.2rem 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.82rem;
+            text-align: left;
+        }
+
+        .fee-table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        .fee-table tbody tr:nth-child(odd) {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .fee-table tbody tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .fee-table tbody tr:hover {
+            background: rgba(212, 175, 55, 0.12);
+        }
+
+        .fee-table tbody td {
+            padding: 1.1rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .fee-table tbody td:first-child {
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .fee-amount {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--accent-light);
+        }
+
+        .fee-note {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-style: italic;
+        }
+
+        @media (max-width: 600px) {
+
+            .fee-table,
+            .fee-table thead,
+            .fee-table tbody,
+            .fee-table th,
+            .fee-table td,
+            .fee-table tr {
+                display: block;
+            }
+
+            .fee-table thead {
+                position: absolute;
+                left: -9999px;
+            }
+
+            .fee-table tbody tr {
+                margin-bottom: 1rem;
+                border-radius: 12px;
+                padding: 1rem;
+                border: 1px solid rgba(212, 175, 55, 0.2);
+            }
+
+            .fee-table tbody td {
+                padding: 0.5rem 0;
+                border: none;
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .fee-table tbody td::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: rgba(255, 255, 255, 0.5);
+                text-transform: uppercase;
+                font-size: 0.75rem;
+                letter-spacing: 1px;
+            }
+        }
+
+        /* ===== 4. PUBLICATIONS ===== */
+        .publications-section {
+            margin-top: 4rem;
+        }
+
+        .pub-highlight {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .pub-highlight h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .pub-highlight p {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .pub-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .pub-badge {
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .pub-badge.scopus {
+            background: linear-gradient(135deg, #e8740e, #f59e0b);
+            color: var(--white);
+        }
+
+        .pub-badge.abdc {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: var(--white);
+        }
+
+        /* Partner Logos */
+        .partners-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .partner-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .partner-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .partner-logo:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .partner-logo-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(26, 26, 46, 0.05));
+            border: 2px solid rgba(212, 175, 55, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.75rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-align: center;
+            padding: 0.5rem;
+            line-height: 1.2;
+            transition: all 0.3s ease;
+        }
+
+        .partner-logo:hover .partner-logo-icon {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+        }
+
+        .partner-logo span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-light);
+            text-align: center;
+            max-width: 100px;
+        }
+
+        /* ===== STICKY REGISTER BUTTON ===== */
+        .floating-register {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .floating-register.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .floating-register a {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--accent), #c9a227);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 60px;
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.5), 0 0 0 4px rgba(212, 175, 55, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .floating-register a:hover {
+            transform: scale(1.06);
+            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.6), 0 0 0 6px rgba(212, 175, 55, 0.2);
+        }
+
+        .floating-register a svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--primary);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .social-links {
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: var(--white);
+            text-decoration: none;
+            margin: 0 0.5rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+        }
+
+        footer p {
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .page-content {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .guidelines-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .pub-highlight {
+                padding: 2rem 1.5rem;
+            }
+
+            .dates-fees-section {
+                padding: 3rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .guidelines-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav id="mainNav">
+        <div class="nav-container">
+            <a href="final.html" class="logo">JAI HIND COLLEGE</a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="final.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Conference <span class="dropdown-arrow">&#9662;</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="callforpapers.html">Call for Papers</a></li>
+                        <li><a href="speakers.html">Speakers</a></li>
+                        <li><a href="workshop.html">Workshops</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="#">Registration <span class="dropdown-arrow">&#9662;</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="submission.html">Submission Process</a></li>
+                        <li><a href="submission.html#publications">Publications</a></li>
+                    </ul>
+                </li>
+                <li><a href="committees.html">Committees</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Experience Mumbai <span class="dropdown-arrow">&#9662;</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="galadinner.html">Gala Dinner</a></li>
+                        <li><a href="final.html#venue">Travel &amp; Stay</a></li>
+                    </ul>
+                </li>
+                <li><a href="final.html#contact">Contact</a></li>
+                <li><a href="https://forms.eduqfix.com/sindseminarform/add?formType=056302374354386675" target="_blank"
+                        class="nav-register-btn">Register Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <h1>Submission Process &amp; Publications</h1>
+        <p>Everything you need to know — from abstract submission to publication in Scopus-indexed journals</p>
+    </section>
+
+    <!-- Main Content -->
+    <div class="page-content">
+
+        <!-- ===== SECTION 1: Submission Guidelines — Card UI ===== -->
+        <section>
+            <div class="section-header">
+                <div class="section-label">Paper Requirements</div>
+                <h2 class="section-title">Submission Guidelines</h2>
+                <p class="section-description">Ensure your submission meets the following criteria</p>
+            </div>
+
+            <div class="guidelines-grid">
+                <div class="guideline-card">
+                    <div class="guideline-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 2l5 5h-5V4zM6 20V4h6v6h6v10H6z" />
+                            <path d="M8 14h8v2H8zm0-3h8v2H8z" />
+                        </svg>
+                    </div>
+                    <h4>Abstract</h4>
+                    <div class="value">300</div>
+                    <p>words maximum</p>
+                </div>
+                <div class="guideline-card">
+                    <div class="guideline-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z" />
+                        </svg>
+                    </div>
+                    <h4>Full Paper</h4>
+                    <div class="value">3,500</div>
+                    <p>words maximum</p>
+                </div>
+                <div class="guideline-card">
+                    <div class="guideline-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                        </svg>
+                    </div>
+                    <h4>Citation Style</h4>
+                    <div class="value">APA</div>
+                    <p>7th Edition</p>
+                </div>
+                <div class="guideline-card">
+                    <div class="guideline-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z" />
+                        </svg>
+                    </div>
+                    <h4>Plagiarism</h4>
+                    <div class="value">&lt;10%</div>
+                    <p>tolerance limit</p>
+                </div>
+                <div class="guideline-card">
+                    <div class="guideline-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7zm4-3h2v10h-2zm4 6h2v4h-2z" />
+                        </svg>
+                    </div>
+                    <h4>Format</h4>
+                    <div class="value">.DOC</div>
+                    <p>MS Word format only</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 2: Submission & Review Process — Horizontal Timeline ===== -->
+        <section class="timeline-section">
+            <div class="section-header">
+                <div class="section-label">Step by Step</div>
+                <h2 class="section-title">Submission &amp; Review Process</h2>
+            </div>
+
+            <div class="timeline-horizontal">
+                <div class="timeline-step">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Registration</div>
+                    <div class="step-desc">Complete online registration &amp; payment</div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Abstract</div>
+                    <div class="step-desc">Submit 300-word abstract via email</div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Acceptance</div>
+                    <div class="step-desc">Receive notification of acceptance</div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Full Paper</div>
+                    <div class="step-desc">Submit complete research paper</div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-number">5</div>
+                    <div class="step-label">Peer Review</div>
+                    <div class="step-desc">Rigorous double-blind review</div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-number">6</div>
+                    <div class="step-label">Publication</div>
+                    <div class="step-desc">Selected for indexed journal</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ===== SECTION 3: Important Dates + Fees — HIGH CONTRAST ===== -->
+    <section class="dates-fees-section" id="dates-fees">
+        <div class="dates-fees-inner">
+            <div class="section-header">
+                <div class="section-label">Mark Your Calendar</div>
+                <h2 class="section-title">Important Dates</h2>
+            </div>
+
+            <div class="dates-grid">
+                <div class="date-card">
+                    <div class="date-label">Last Date for Registration</div>
+                    <div class="date-value">10 March 2026</div>
+                </div>
+                <div class="date-card">
+                    <div class="date-label">Acceptance Notification</div>
+                    <div class="date-value">15 March 2026</div>
+                </div>
+                <div class="date-card">
+                    <div class="date-label">Full Paper Submission</div>
+                    <div class="date-value">31 March 2026</div>
+                </div>
+                <div class="date-card highlight-card">
+                    <div class="date-label">Conference Date</div>
+                    <div class="date-value">April 24, 2026</div>
+                </div>
+            </div>
+
+            <!-- Fee Comparison Table -->
+            <div class="fee-table-wrapper">
+                <h3>Registration Fees</h3>
+                <table class="fee-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Indian Delegates (₹)</th>
+                            <th>International Delegates ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="Category">Academia</td>
+                            <td data-label="Indian (₹)"><span class="fee-amount">₹8,000</span></td>
+                            <td data-label="International ($)"><span class="fee-amount">$200</span></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Category">Ph.D Scholars</td>
+                            <td data-label="Indian (₹)"><span class="fee-amount">₹5,000</span></td>
+                            <td data-label="International ($)"><span class="fee-amount">$200</span></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Category">Students (UG/PG)</td>
+                            <td data-label="Indian (₹)"><span class="fee-amount">₹5,000</span></td>
+                            <td data-label="International ($)"><span class="fee-amount">$200</span></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Category">Industry Professionals</td>
+                            <td data-label="Indian (₹)"><span class="fee-amount">₹10,000</span></td>
+                            <td data-label="International ($)"><span class="fee-amount">$200</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="fee-note">* Registration is mandatory for all Authors / Co-Authors. Fee is inclusive of
+                    Breakfast, Lunch, High Tea, Gala Dinner, Conference Kit and Book Proceedings.</p>
+            </div>
+
+            <!-- Payment Instructions -->
+            <div
+                style="margin-top: 2rem; background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(212,175,55,0.2);">
+                <h4 style="color: var(--accent); font-family: 'Playfair Display', serif; margin-bottom: 0.8rem;">How to
+                    Pay</h4>
+                <ul
+                    style="list-style: none; padding: 0; color: rgba(255,255,255,0.85); font-size: 0.95rem; line-height: 1.6;">
+                    <li style="margin-bottom: 0.5rem;">1. Click "Register Now" to open payment portal.</li>
+                    <li style="margin-bottom: 0.5rem;">2. Select <strong>“Misc. Fee”</strong> as the category.</li>
+                    <li style="margin-bottom: 0.5rem;">3. Enter personal details and fee amount.</li>
+                    <li style="margin-bottom: 0.5rem;">4. In "Purpose of Amount", enter: <strong
+                            style="color: var(--white);">IC-176</strong></li>
+                    <li>5. Save receipt and email to <span
+                            style="color: var(--accent);">jhc.conference2026@jaihindcollege.edu.in</span></li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Continue page content -->
+    <div class="page-content">
+
+        <!-- ===== SECTION 4: Publications ===== -->
+        <section class="publications-section" id="publications">
+            <div class="section-header">
+                <div class="section-label">Research Impact</div>
+                <h2 class="section-title">Publications</h2>
+            </div>
+
+            <div class="pub-highlight">
+                <div class="pub-badges">
+                    <span class="pub-badge scopus">SCOPUS Indexed</span>
+                    <span class="pub-badge abdc">ABDC Ranked</span>
+                </div>
+                <h3>Publish in Top-Tier Journals</h3>
+                <p>Selected papers will be recommended for publication in <strong>Scopus-indexed</strong> and
+                    <strong>ABDC-ranked journals</strong> following a rigorous double-blind peer review process. Our
+                    editorial panel of international scholars ensures the highest academic standards.
+                </p>
+
+                <div class="partners-label">Publication Partners</div>
+                <div class="partner-logos">
+                    <div class="partner-logo">
+                        <div class="partner-logo-icon">SCOPUS</div>
+                        <span>Scopus Indexed Journals</span>
+                    </div>
+                    <div class="partner-logo">
+                        <div class="partner-logo-icon">ABDC</div>
+                        <span>ABDC Ranked Journals</span>
+                    </div>
+                    <div class="partner-logo">
+                        <div class="partner-logo-icon">Web of Science</div>
+                        <span>WoS Indexed</span>
+                    </div>
+                    <div class="partner-logo">
+                        <div class="partner-logo-icon">UGC CARE</div>
+                        <span>UGC CARE Listed</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Email Submission Box -->
+            <div
+                style="background: var(--white); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border-left: 4px solid var(--accent); margin-top: 2rem;">
+                <h4
+                    style="font-family: 'Playfair Display', serif; color: var(--primary); margin-bottom: 0.8rem; font-size: 1.2rem;">
+                    Submit Your Paper</h4>
+                <p style="color: var(--text-light); margin-bottom: 0.5rem;">Send your abstract and full paper to:</p>
+                <p><strong>Email:</strong> <a href="mailto:jhc.conference2026@jaihindcollege.edu.in"
+                        style="color: var(--accent); font-weight: 600;">jhc.conference2026@jaihindcollege.edu.in</a></p>
+                <p style="color: var(--text-light); font-size: 0.9rem; margin-top: 0.5rem;">Include complete author
+                    details: name, institutional affiliation, designation, contact information, and title of submission.
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Sticky Floating Register Button -->
+    <div class="floating-register" id="floatingRegister">
+        <a href="https://forms.eduqfix.com/sindseminarform/add?formType=056302374354386675" target="_blank">
+            <svg viewBox="0 0 24 24">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+            </svg>
+            Register Now
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">JAI HIND COLLEGE</div>
+        <p>Empowered Autonomous Status | NAAC A Grade</p>
+        <div class="social-links">
+            <a href="#">LinkedIn</a>
+            <a href="#">Twitter</a>
+            <a href="#">Facebook</a>
+        </div>
+        <p>&copy; 2026 International Conference on Industry 5.0. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Hamburger
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const parentLi = link.closest('.has-dropdown');
+                if (parentLi && window.innerWidth <= 1100) {
+                    if (link.parentElement === parentLi) {
+                        e.preventDefault();
+                        document.querySelectorAll('.has-dropdown.open').forEach(dd => {
+                            if (dd !== parentLi) dd.classList.remove('open');
+                        });
+                        parentLi.classList.toggle('open');
+                        return;
+                    }
+                }
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+                document.querySelectorAll('.has-dropdown.open').forEach(dd => dd.classList.remove('open'));
+            });
+        });
+
+        // Nav scroll shadow
+        const mainNav = document.getElementById('mainNav');
+        window.addEventListener('scroll', () => {
+            mainNav.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Sticky Register Button — appears when user scrolls to the dates/fees section
+        const floatingBtn = document.getElementById('floatingRegister');
+        const datesFees = document.getElementById('dates-fees');
+
+        window.addEventListener('scroll', () => {
+            if (!datesFees) return;
+            const rect = datesFees.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.6) {
+                floatingBtn.classList.add('visible');
+            } else {
+                floatingBtn.classList.remove('visible');
+            }
+        });
+
+        // Intersection Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.guideline-card, .timeline-step, .date-card, .pub-highlight, .section-header').forEach(el => {
+            el.classList.add('fade-in-section');
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>

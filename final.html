@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry 5.0 Conference | Jai Hind College</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Work+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --accent: #d4af37;
+            --accent-light: #f0e68c;
+            --text: #2d2d2d;
+            --text-light: #666;
+            --bg: #fafafa;
+            --white: #ffffff;
+            --shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --gradient-hero: linear-gradient(135deg, #16213e 0%, #1a1a2e 100%);
+            --glass: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Animation Classes */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: opacity, transform;
+        }
+
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: var(--bg);
+        }
+
+        /* Main Layout Grid (MDI Style) */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            /* Sidebar width */
+            gap: 4rem;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .content-column section {
+            padding: 0 0 6rem 0;
+            /* Clear global padding */
+            max-width: 100%;
+            margin: 0;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            position: relative;
+            padding-top: 2rem;
+        }
+
+        .sticky-widget {
+            position: sticky;
+            top: 120px;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .widget-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .dates-list {
+            list-style: none;
+        }
+
+        .dates-list li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .dates-list li:last-child {
+            border: none;
+            margin-bottom: 0;
+        }
+
+        .date-label {
+            font-weight: 500;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .date-value {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .date-value.highlight {
+            color: var(--accent);
+        }
+
+        .links-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .links-list li {
+            margin-bottom: 0.8rem;
+        }
+
+        .links-list a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            transition: all 0.3s;
+            display: block;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            background: var(--bg);
+        }
+
+        .links-list a:hover {
+            background: var(--accent);
+            color: var(--white);
+            transform: translateX(5px);
+        }
+
+        .download-box {
+            background: linear-gradient(135deg, var(--primary), #2c2c44);
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .download-box h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .download-box p {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .btn-small {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            background: var(--accent);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .btn-small:hover {
+            transform: translateY(-2px);
+            background: var(--white);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+            transition: box-shadow 0.3s ease;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0.15rem;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+
+        .nav-links>li {
+            position: relative;
+        }
+
+        .nav-links>li>a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0.7rem;
+            border-radius: 6px;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-links>li>a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links>li>a:hover {
+            color: var(--accent);
+            background: rgba(212, 175, 55, 0.06);
+        }
+
+        .nav-links>li>a:hover::after {
+            width: 60%;
+        }
+
+        /* Dropdown Arrow */
+        .dropdown-arrow {
+            font-size: 0.6rem;
+            transition: transform 0.3s ease;
+            opacity: 0.6;
+        }
+
+        .has-dropdown:hover .dropdown-arrow {
+            transform: rotate(180deg);
+            opacity: 1;
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(8px);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(212, 175, 55, 0.1);
+            border-top: 3px solid var(--accent);
+            padding: 0.5rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            list-style: none;
+            z-index: 1001;
+        }
+
+        .has-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-menu li {
+            padding: 0;
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 0.65rem 1.4rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .dropdown-menu li a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 60%;
+            background: var(--accent);
+            border-radius: 0 3px 3px 0;
+            transition: width 0.25s ease;
+        }
+
+        .dropdown-menu li a:hover {
+            background: rgba(212, 175, 55, 0.08);
+            color: var(--accent);
+            padding-left: 1.7rem;
+        }
+
+        .dropdown-menu li a:hover::before {
+            width: 3px;
+        }
+
+        /* Register Now Button */
+        .nav-register-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), #c9a227);
+            color: var(--primary) !important;
+            padding: 0.6rem 1.4rem !important;
+            border-radius: 50px;
+            font-weight: 700 !important;
+            font-size: 0.82rem !important;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 15px rgba(212, 175, 55, 0.35);
+            transition: all 0.3s ease !important;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .nav-register-btn::after {
+            display: none !important;
+        }
+
+        .nav-register-btn:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
+            background: linear-gradient(135deg, #e0bc3f, var(--accent)) !important;
+            color: var(--primary) !important;
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            width: 26px;
+            height: 2.5px;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile Navigation */
+        @media (max-width: 1100px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(15px);
+                -webkit-backdrop-filter: blur(15px);
+                flex-direction: column;
+                gap: 0;
+                padding: 1.5rem 2rem;
+                transform: translateX(100%);
+                transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+                overflow-y: auto;
+                align-items: stretch;
+            }
+
+            .nav-links.active {
+                transform: translateX(0);
+            }
+
+            .nav-links>li>a {
+                font-size: 1rem;
+                padding: 0.85rem 1rem;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+                border-radius: 0;
+            }
+
+            /* Mobile Dropdown */
+            .dropdown-menu {
+                position: static;
+                transform: none;
+                box-shadow: none;
+                border-top: none;
+                border-radius: 0;
+                background: rgba(250, 248, 240, 0.6);
+                min-width: 100%;
+                padding: 0;
+                max-height: 0;
+                overflow: hidden;
+                opacity: 1;
+                visibility: visible;
+                transition: max-height 0.35s ease, padding 0.35s ease;
+            }
+
+            .has-dropdown.open .dropdown-menu {
+                max-height: 500px;
+                padding: 0.3rem 0;
+            }
+
+            .dropdown-menu li a {
+                padding: 0.7rem 1rem 0.7rem 2.2rem;
+                font-size: 0.95rem;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+            }
+
+            .has-dropdown:hover .dropdown-menu {
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+            }
+
+            .nav-links>li:last-child {
+                margin-top: 0.5rem;
+            }
+
+            .nav-register-btn {
+                text-align: center;
+                padding: 0.9rem 1.4rem !important;
+                font-size: 0.95rem !important;
+                border-radius: 50px;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-hero);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--white);
+            max-width: 1000px;
+            padding: 2rem;
+            z-index: 1;
+        }
+
+        .hero-label {
+            font-family: 'Work Sans', sans-serif;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #f0e68c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .hero-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .info-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .info-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 0.2rem;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 1.2rem 3.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.6);
+            background: #fff;
+        }
+
+        /* Section Global */
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+        }
+
+        /* About & Themes Cards */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .about-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 1px;
+            /* Sharper edges */
+            border-left: 4px solid var(--accent);
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            top: 0;
+        }
+
+        .about-card:hover {
+            top: -10px;
+            box-shadow: var(--shadow-lg);
+            background: #fffdf5;
+        }
+
+        .about-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* Speakers Grid */
+        .speakers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+        }
+
+        .speaker-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .speaker-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .speaker-image {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--accent-light);
+            position: relative;
+        }
+
+        .speaker-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .speaker-card:hover .speaker-image img {
+            transform: scale(1.1);
+        }
+
+        .speaker-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .speaker-title {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Timeline */
+        .schedule-timeline {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.6rem;
+            top: 0.5rem;
+            width: 1rem;
+            height: 1rem;
+            background: var(--bg);
+            border: 3px solid var(--accent);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .timeline-item:hover::before {
+            background: var(--accent);
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        .day-header {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-time {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .timeline-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Registration */
+        .registration {
+            background: var(--white);
+            padding: 6rem 2rem;
+        }
+
+        .registration-benefits {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+
+        .benefit-item {
+            background: #fffaf0;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            color: var(--primary);
+            font-weight: 500;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .form-wrapper {
+            background: #fff;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            margin: 0 auto;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Venue */
+        .venue {
+            background: var(--bg);
+            padding: 6rem 2rem;
+        }
+
+        .venue-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .venue-details h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .map-container {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 4px solid var(--white);
+            height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .sidebar {
+                order: 1;
+                /* Sidebar below content */
+            }
+        }
+
+        /* Enhanced Venue Section */
+        .venue-section-enhanced {
+            padding: 6rem 2rem;
+            background: radial-gradient(circle at 10% 20%, #fcfcfc 0%, #f4f4f4 90%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .venue-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .venue-text-side {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .venue-label {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .venue-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--primary);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .venue-desc {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .venue-card-enhanced {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .venue-card-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent), #f0e68c);
+        }
+
+        .vc-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .vc-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .vc-title h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--primary);
+            line-height: 1.2;
+            margin: 0;
+        }
+
+        .vc-address {
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            padding-left: 0.5rem;
+            border-left: 2px solid rgba(0, 0, 0, 0.05);
+            margin-left: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .vc-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .vc-btn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+            color: var(--primary);
+        }
+
+        .venue-map-side {
+            flex: 1.4;
+            height: 450px;
+            position: relative;
+        }
+
+        .map-frame-enhanced {
+            width: 100%;
+            height: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+            border: 8px solid var(--white);
+            position: relative;
+            z-index: 2;
+        }
+
+        .map-frame-enhanced iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            transition: transform 0.5s ease;
+        }
+
+        .map-frame-enhanced:hover iframe {
+            transform: scale(1.02);
+        }
+
+        .venue-bg-deco {
+            position: absolute;
+            top: -10%;
+            right: -5%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @media (max-width: 900px) {
+            .venue-container {
+                flex-direction: column;
+                gap: 3rem;
+            }
+
+            .venue-text-side,
+            .venue-map-side {
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .venue-map-side {
+                height: 350px;
+            }
+
+            .venue-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Enhanced Contact Section */
+        .contact-enhanced {
+            padding: 6rem 2rem;
+            background: var(--primary);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.15) 0%, transparent 60%);
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ce-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--white);
+            margin-bottom: 3rem;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .ce-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .ce-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent);
+        }
+
+        .ce-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .ce-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.5rem;
+        }
+
+        .ce-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .ce-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 1.1rem;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .ce-link:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav id="mainNav">
+        <div class="nav-container">
+            <div class="logo">JAI HIND COLLEGE</div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li class="has-dropdown">
+                    <a href="#themes">Conference <span class="dropdown-arrow">&#9662;</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="callforpapers.html">Call for Papers</a></li>
+                        <li><a href="speakers.html">Speakers</a></li>
+                        <li><a href="workshop.html">Workshops</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="#registration">Registration <span class="dropdown-arrow">&#9662;</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="submission.html">Submission Process</a></li>
+                        <li><a href="submission.html#publications">Publications</a></li>
+                    </ul>
+                </li>
+                <li><a href="committees.html">Committees</a></li>
+                <li class="has-dropdown">
+                    <a href="#venue">Experience Mumbai <span class="dropdown-arrow">&#9662;</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="galadinner.html">Gala Dinner</a></li>
+                        <li><a href="#venue">Travel &amp; Stay</a></li>
+                    </ul>
+                </li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#registration" class="nav-register-btn">Register Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-label">Annual International Conference</div>
+            <h1>Industry 5.0: Governance, Technology & Sustainability</h1>
+            <p class="hero-subtitle">Department of Management Studies, Jai Hind College (Empowered Autonomous), Mumbai
+            </p>
+            <div class="hero-info">
+                <div class="info-item">
+                    <div class="info-label">Date</div>
+                    <div class="info-value">24th April 2026</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Location</div>
+                    <div class="info-value">Mumbai, India</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Format</div>
+                    <div class="info-value">Hybrid</div>
+                </div>
+            </div>
+            <a href="#registration" class="cta-button">Register Now </a>
+        </div>
+    </section>
+
+    <!-- Main Content Grid -->
+    <div class="main-container">
+        <!-- Left Content Column -->
+        <main class="content-column">
+
+            <!-- About Section -->
+            <section id="about" class="about">
+                <div class="section-header">
+                    <div class="section-label">Welcome to Industry 5.0</div>
+                    <h2 class="section-title">About the Conference</h2>
+                    <p class="section-description">Exploring the convergence of human ingenuity and intelligent systems
+                        for a sustainable future.</p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <h3>Vision</h3>
+                        <p>To be a premier global platform that brings together thought leaders to discuss
+                            transformative ideas in governance, technology, and sustainability.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>Mission</h3>
+                        <p>Facilitating interdisciplinary dialogue and research collaborations that shape the future of
+                            industrial evolution and human-centric innovation.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>Objective</h3>
+                        <p>To bridge the gap between academia and industry, fostering actionable insights for
+                            implementing Industry 5.0 principles worldwide.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Themes Section -->
+            <section id="themes" class="themes">
+                <div class="section-header">
+                    <div class="section-label">Core Focus Areas</div>
+                    <h2 class="section-title">Conference Themes</h2>
+                    <p class="section-description">Key tracks for research submission and discussion</p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <h3>AI &amp; Digital Transformation</h3>
+                        <p>Role of AI and data analytics in management, digital business models, ethical AI, and
+                            Industry 5.0 applications.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>Finance &amp; FinTech</h3>
+                        <p>Digital payments, blockchain, sustainable finance, ESG investing, and financial inclusion.
+                        </p>
+                    </div>
+                    <div class="about-card">
+                        <h3>Leadership &amp; Human Values</h3>
+                        <p>Human-machine collaboration, leadership in digital eras, and building resilient, inclusive
+                            workplaces.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>Sustainability &amp; ESG</h3>
+                        <p>Green business practices, circular economy, responsible management, and ethical supply
+                            chains.</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Speakers Section -->
+            <section id="speakers" class="speakers">
+                <div class="section-header">
+                    <div class="section-label">Industry Leaders</div>
+                    <h2 class="section-title">Keynote Speakers</h2>
+                </div>
+                <div class="speakers-grid">
+                    <div class="speaker-card">
+                        <div class="speaker-image">
+                            <img src="images/speaker1.jpg" alt="Prof. Alan Smith"
+                                onerror="this.src='https://via.placeholder.com/300x350?text=Prof.+Smith'">
+                        </div>
+                        <div class="speaker-info">
+                            <h3 class="speaker-name">Prof. Alan Smith</h3>
+                            <div class="speaker-title">Oxford University, UK</div>
+                            <p class="speaker-bio">Expert in Digital Transformation and AI Ethics.</p>
+                        </div>
+                    </div>
+                    <div class="speaker-card">
+                        <div class="speaker-image">
+                            <img src="images/speaker2.jpg" alt="Dr. Sarah Johnson"
+                                onerror="this.src='https://via.placeholder.com/300x350?text=Dr.+Johnson'">
+                        </div>
+                        <div class="speaker-info">
+                            <h3 class="speaker-name">Dr. Sarah Johnson</h3>
+                            <div class="speaker-title">CEO, TechFutures Global</div>
+                            <p class="speaker-bio">Pioneer in Sustainable Supply Chain Management.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3
+                    style="text-align: center; font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--primary); margin: 3rem 0 2rem;">
+                    Panel Discussion - National</h3>
+                <div class="speakers-grid">
+                    <div class="speaker-card">
+                        <div class="speaker-image">Dr.</div>
+                        <div class="speaker-info">
+                            <h3 class="speaker-name">Dr. Disha Bhanot</h3>
+                            <p class="speaker-title">S.P. Jain Institute of Management &amp; Research, Mumbai</p>
+                            <p class="speaker-bio">Moderator</p>
+                        </div>
+                    </div>
+                    <div class="speaker-card">
+                        <div class="speaker-image">Dr.</div>
+                        <div class="speaker-info">
+                            <h3 class="speaker-name">Dr. Mehul Raithatha</h3>
+                            <p class="speaker-title">Indian Institute of Management, Ahmedabad</p>
+                            <p class="speaker-bio">Panelist</p>
+                        </div>
+                    </div>
+                    <div class="speaker-card">
+                        <div class="speaker-image">Dr.</div>
+                        <div class="speaker-info">
+                            <h3 class="speaker-name">Dr. Mousami Prasad</h3>
+                            <p class="speaker-title">Indian Institute of Technology, Kanpur</p>
+                            <p class="speaker-bio">Panelist</p>
+                        </div>
+                    </div>
+                    <div class="speaker-card">
+                        <div class="speaker-image">Dr.</div>
+                        <div class="speaker-info">
+                            <h3 class="speaker-name">Dr. Preeti Virdi</h3>
+                            <p class="speaker-title">Indian Institute of Management, Visakhapatnam</p>
+                            <p class="speaker-bio">Panelist</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3
+                    style="text-align: center; font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--primary); margin: 3rem 0 2rem;">
+                    Panel Discussion - International</h3>
+                <div class="speakers-grid">
+                    <div class="speaker-card">
+                        <div class="speaker-image">Dr.</div>
+                        <div class="speaker-info">
+                            <h3 class="speaker-name">Dr. Ashish Kumar Jha</h3>
+                            <p class="speaker-title">Trinity Business School, Ireland</p>
+                            <p class="speaker-bio">Panelist - The Editorial Panel</p>
+                        </div>
+                    </div>
+                    <div class="speaker-card">
+                        <div class="speaker-image">Dr.</div>
+                        <div class="speaker-info">
+                            <h3 class="speaker-name">Dr. Peter Stokes</h3>
+                            <p class="speaker-title">Leicester Castle Business School, England</p>
+                            <p class="speaker-bio">Panelist</p>
+                        </div>
+                    </div>
+                    <div class="speaker-card">
+                        <div class="speaker-image">Dr.</div>
+                        <div class="speaker-info">
+                            <h3 class="speaker-name">Dr. Sunil Tiwari</h3>
+                            <p class="speaker-title">University of Bristol, England</p>
+                            <p class="speaker-bio">Panelist</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3
+                    style="text-align: center; font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--primary); margin: 3rem 0 2rem;">
+                    Paper Development Workshop</h3>
+                <div class="speakers-grid" style="max-width: 800px; margin: 0 auto;">
+                    <div class="speaker-card">
+                        <div class="speaker-image">Dr.</div>
+                        <div class="speaker-info">
+                            <h3 class="speaker-name">Dr. Shubham Singhania</h3>
+                            <p class="speaker-title">FORE School of Management, Gurugram</p>
+                            <p class="speaker-bio">Workshop Leader</p>
+                        </div>
+                    </div>
+                    <div class="speaker-card">
+                        <div class="speaker-image">Dr.</div>
+                        <div class="speaker-info">
+                            <h3 class="speaker-name">Dr. Varda Sardana</h3>
+                            <p class="speaker-title">Jaipuria Institute of Management, Lucknow</p>
+                            <p class="speaker-bio">Workshop Leader</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Schedule Section (Preview) -->
+            <section id="schedule" class="schedule">
+                <div class="section-header">
+                    <div class="section-label">Program Overview</div>
+                    <h2 class="section-title">Schedule Highlights</h2>
+                </div>
+                <div class="schedule-timeline">
+                    <div class="day-section">
+                        <h3 class="day-header">24th April 2026</h3>
+
+                        <div class="timeline-item">
+                            <div class="timeline-time">09:00 - 10:00</div>
+                            <div class="timeline-content">
+                                <h3>Registration & Breakfast</h3>
+                                <p class="timeline-description">Welcome kit collection and networking.</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-time">10:00 - 11:30</div>
+                            <div class="timeline-content">
+                                <h3>Inauguration Ceremony</h3>
+                                <p class="timeline-speaker">Chief Guest: Prof. (Dr.) Himanshu Rai</p>
+                                <p class="timeline-description">Traditional lamp lighting and opening address.</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-time">11:30 - 13:00</div>
+                            <div class="timeline-content">
+                                <h3>Keynote Session I</h3>
+                                <p class="timeline-description">Governance in the Age of AI</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="day-section">
+                        <h3 class="day-header">25th April 2026</h3>
+                        <div class="timeline-item">
+                            <div class="timeline-time">09:30 - 16:30</div>
+                            <div class="timeline-content">
+                                <h3>Workshops & Valedictory</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Right Sidebar Column -->
+        <aside class="sidebar">
+            <div class="sidebar-widget sticky-widget">
+                <h3 class="widget-title">Important Dates</h3>
+                <ul class="dates-list">
+                    <li>
+                        <span class="date-label">Abstract Submission</span>
+                        <span class="date-value">Nov 15, 2025</span>
+                    </li>
+                    <li>
+                        <span class="date-label">Full Paper Submission</span>
+                        <span class="date-value">Jan 10, 2026</span>
+                    </li>
+                    <li>
+                        <span class="date-label">Registration Deadline</span>
+                        <span class="date-value">Feb 20, 2026</span>
+                    </li>
+                    <li>
+                        <span class="date-label">Conference Date</span>
+                        <span class="date-value highlight">April 24, 2026</span>
+                    </li>
+                </ul>
+
+                <h3 class="widget-title" style="margin-top: 2rem;">Quick Links</h3>
+                <ul class="links-list">
+                    <li><a href="submission.html">Register Now →</a></li>
+                    <li><a href="#">Download Brochure →</a></li>
+                    <li><a href="submission.html">Submission Guidelines →</a></li>
+                    <li><a href="#venue">Venue Information →</a></li>
+                </ul>
+
+                <div class="download-box">
+                    <h4>Call for Papers</h4>
+                    <p>View themes and submission guidelines.</p>
+                    <a href="callforpapers.html" class="btn-small">View Details</a>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Registration Section - Enhanced -->
+    <style>
+        /* Enhanced Registration Section */
+        .reg-enhanced {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, #fcfbf7 0%, #ffffff 100%);
+            position: relative;
+        }
+
+        .reg-benefits-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .reg-benefit-pill {
+            background: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .reg-benefit-pill:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15);
+            border-color: var(--accent);
+        }
+
+        .reg-main-card {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .reg-col {
+            padding: 3.5rem;
+        }
+
+        .reg-col.submission {
+            background: var(--white);
+        }
+
+        .reg-col.payment {
+            background: #fcfbf7;
+            border-left: 1px solid rgba(0, 0, 0, 0.03);
+            position: relative;
+        }
+
+        .rc-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .rc-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .rc-text {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .email-box {
+            background: linear-gradient(135deg, #fffcf5, #ffffff);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .email-link {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-btn {
+            display: block;
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--accent), #d4af37);
+            color: var(--primary);
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .payment-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        @media (max-width: 900px) {
+            .reg-main-card {
+                grid-template-columns: 1fr;
+            }
+
+            .reg-col {
+                padding: 2.5rem;
+            }
+        }
+    </style>
+    <section id="registration" class="reg-enhanced">
+        <div class="section-header">
+            <div class="section-label">Join Us</div>
+            <h2 class="section-title">Registration &amp; Submission</h2>
+            <p class="section-description">Register and submit your research papers for this premier academic platform
+            </p>
+        </div>
+
+        <div class="reg-benefits-grid fade-in-section">
+            <div class="reg-benefit-pill">
+                <span style="color:var(--accent)">✓</span> Scopus indexed publication opportunity
+            </div>
+            <div class="reg-benefit-pill">
+                <span style="color:var(--accent)">✓</span> ABDC ranked journal consideration
+            </div>
+            <div class="reg-benefit-pill">
+                <span style="color:var(--accent)">✓</span> Hybrid format participation
+            </div>
+            <div class="reg-benefit-pill">
+                <span style="color:var(--accent)">✓</span> Paper development workshop
+            </div>
+            <div class="reg-benefit-pill">
+                <span style="color:var(--accent)">✓</span> Certificate of participation
+            </div>
+        </div>
+
+        <div class="reg-main-card fade-in-section">
+            <!-- Left: Submission -->
+            <div class="reg-col submission">
+                <div class="rc-icon">📄</div>
+                <h3 class="rc-title">Submission Guidelines</h3>
+                <p class="rc-text">
+                    Include complete author details: name, institutional affiliation, designation, contact information,
+                    and title of submission.
+                </p>
+                <div class="email-box">
+                    <div
+                        style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.5rem; font-weight: 600;">
+                        Submit Abstract & Full Paper To:</div>
+                    <a href="mailto:jhc.conference2026@jaihindcollege.edu.in"
+                        class="email-link">jhc.conference2026@jaihindcollege.edu.in</a>
+                </div>
+            </div>
+
+            <!-- Right: Payment -->
+            <div class="reg-col payment">
+                <div class="rc-icon">💳</div>
+                <h3 class="rc-title">Payment Information</h3>
+                <p class="rc-text">
+                    Complete your registration through the secure payment gateway. Our platform supports net banking,
+                    debit/credit cards, and UPI options for seamless transactions.
+                </p>
+                <a href="https://forms.eduqfix.com/sindseminarform/add?formType=056302374354386675" target="_blank"
+                    class="payment-btn">
+                    Proceed to Payment Portal
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Venue Section -->
+    <!-- Venue Section - Enhanced -->
+    <section id="venue" class="venue-section-enhanced">
+        <div class="venue-bg-deco"></div>
+        <div class="venue-container">
+            <div class="venue-text-side fade-in-section">
+                <span class="venue-label">Location</span>
+                <h2 class="venue-title">Conference Venue</h2>
+                <p class="venue-desc">Join us at one of Mumbai's most prestigious educational institutions, located in
+                    the heart of the city.</p>
+
+                <div class="venue-card-enhanced">
+                    <div class="vc-header">
+                        <div class="vc-icon">
+                            <!-- Simple building icon SVG -->
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                <path
+                                    d="M12 2L2 12h3v8h6v-6h2v6h6v-8h3L12 2zm0 2.8L19.2 12H18v8h-4v-6h-4v6H6v-8H4.8L12 4.8z" />
+                            </svg>
+                        </div>
+                        <div class="vc-title">
+                            <h3>Jai Hind College</h3>
+                            <span style="font-size: 0.85rem; color: var(--accent); font-weight: 600;">Empowered
+                                Autonomous</span>
+                        </div>
+                    </div>
+                    <div class="vc-address">
+                        <strong>Address:</strong><br>
+                        A-Road, Churchgate,<br>
+                        Mumbai - 400 020<br>
+                        Maharashtra, India
+                    </div>
+                    <a href="https://maps.app.goo.gl/k8mrwwpXM5S8cWot9" target="_blank" class="vc-btn">
+                        <span>Get Directions</span>
+                        <span>&rarr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="venue-map-side fade-in-section">
+                <div class="map-frame-enhanced">
+                    <iframe
+                        src="https://maps.google.com/maps?q=Jai+Hind+College+Mumbai&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <!-- Contact Section - Enhanced -->
+    <section id="contact" class="contact-enhanced">
+        <div class="contact-container fade-in-section">
+            <h2 class="ce-title">Get in Touch</h2>
+            <div class="contact-wrapper">
+                <!-- Email Card -->
+                <div class="ce-card">
+                    <div class="ce-icon">✉️</div>
+                    <div class="ce-label">Conference Secretariat</div>
+                    <div class="ce-value">Email Us</div>
+                    <a href="mailto:jhc.conference2026@jaihindcollege.edu.in"
+                        class="ce-link">jhc.conference2026@jaihindcollege.edu.in</a>
+                </div>
+
+                <!-- Phone Card -->
+                <div class="ce-card">
+                    <div class="ce-icon">📞</div>
+                    <div class="ce-label">General Inquiry</div>
+                    <div class="ce-value">Call Us</div>
+                    <a href="tel:+912245243096" class="ce-link">+91 22-45243096</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">JAI HIND COLLEGE</div>
+            <p>Empowered Autonomous Status | NAAC A Grade</p>
+            <div class="social-links">
+                <a href="#">LinkedIn</a>
+                <a href="#">Twitter</a>
+                <a href="#">Facebook</a>
+            </div>
+            <p>&copy; 2026 International Conference on Industry 5.0. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when a non-dropdown link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                // On mobile, if this is a dropdown parent, toggle dropdown instead
+                const parentLi = link.closest('.has-dropdown');
+                if (parentLi && window.innerWidth <= 1100) {
+                    // Only toggle if it's the top-level dropdown link
+                    if (link.parentElement === parentLi) {
+                        e.preventDefault();
+                        // Close other open dropdowns
+                        document.querySelectorAll('.has-dropdown.open').forEach(dd => {
+                            if (dd !== parentLi) dd.classList.remove('open');
+                        });
+                        parentLi.classList.toggle('open');
+                        return;
+                    }
+                }
+                // Close mobile menu for regular links and dropdown sub-links
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+                document.querySelectorAll('.has-dropdown.open').forEach(dd => dd.classList.remove('open'));
+            });
+        });
+
+        // Scroll shadow effect on nav
+        const mainNav = document.getElementById('mainNav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                mainNav.classList.add('scrolled');
+            } else {
+                mainNav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = this.getAttribute('href');
+                if (target === '#') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+                document.querySelector(target).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Intersection Observer for Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Optional: Stop observing once visible to save performance
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.about-card, .speaker-card, .timeline-item, .section-header, .hero-content, .venue-text-side, .venue-map-side, .contact-container, .reg-benefits-grid, .reg-main-card').forEach(el => {
+            el.classList.add('fade-in-section');
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>

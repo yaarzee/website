@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Industry 5.0 Conference - Jai Hind College</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Work+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --accent: #d4af37;
+            --accent-light: #f0e68c;
+            --text: #2d2d2d;
+            --text-light: #666;
+            --bg: #fafafa;
+            --white: #ffffff;
+            --shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --gradient-hero: linear-gradient(135deg, #16213e 0%, #1a1a2e 100%);
+            --glass: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: var(--bg);
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION (same as main page) ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+            transition: box-shadow 0.3s ease;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0.15rem;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+
+        .nav-links>li {
+            position: relative;
+        }
+
+        .nav-links>li>a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0.7rem;
+            border-radius: 6px;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-links>li>a:hover {
+            color: var(--accent);
+            background: rgba(212, 175, 55, 0.06);
+        }
+
+        .dropdown-arrow {
+            font-size: 0.6rem;
+            transition: transform 0.3s ease;
+            opacity: 0.6;
+        }
+
+        .has-dropdown:hover .dropdown-arrow {
+            transform: rotate(180deg);
+            opacity: 1;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(8px);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(212, 175, 55, 0.1);
+            border-top: 3px solid var(--accent);
+            padding: 0.5rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            list-style: none;
+            z-index: 1001;
+        }
+
+        .has-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 0.65rem 1.4rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .dropdown-menu li a:hover {
+            background: rgba(212, 175, 55, 0.08);
+            color: var(--accent);
+            padding-left: 1.7rem;
+        }
+
+        .nav-register-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), #c9a227);
+            color: var(--primary) !important;
+            padding: 0.6rem 1.4rem !important;
+            border-radius: 50px;
+            font-weight: 700 !important;
+            font-size: 0.82rem !important;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 15px rgba(212, 175, 55, 0.35);
+            transition: all 0.3s ease !important;
+        }
+
+        .nav-register-btn:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
+            background: linear-gradient(135deg, #e0bc3f, var(--accent)) !important;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            width: 26px;
+            height: 2.5px;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        @media (max-width: 1100px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                gap: 0;
+                padding: 1.5rem 2rem;
+                transform: translateX(100%);
+                transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+                overflow-y: auto;
+                align-items: stretch;
+            }
+
+            .nav-links.active {
+                transform: translateX(0);
+            }
+
+            .nav-links>li>a {
+                font-size: 1rem;
+                padding: 0.85rem 1rem;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+                border-radius: 0;
+            }
+
+            .dropdown-menu {
+                position: static;
+                transform: none;
+                box-shadow: none;
+                border-top: none;
+                border-radius: 0;
+                background: rgba(250, 248, 240, 0.6);
+                min-width: 100%;
+                padding: 0;
+                max-height: 0;
+                overflow: hidden;
+                opacity: 1;
+                visibility: visible;
+                transition: max-height 0.35s ease;
+            }
+
+            .has-dropdown.open .dropdown-menu {
+                max-height: 500px;
+                padding: 0.3rem 0;
+            }
+
+            .dropdown-menu li a {
+                padding: 0.7rem 1rem 0.7rem 2.2rem;
+                font-size: 0.95rem;
+            }
+
+            .has-dropdown:hover .dropdown-menu {
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+            }
+        }
+
+        /* ===== FADE-IN ANIMATION ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+                transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== ABOUT COLLEGE HERO ===== */
+        .college-hero {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f8f6f0 0%, #fffef8 50%, #f5f0e8 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 120px 2rem 80px;
+        }
+
+        .college-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .college-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -20%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(26, 26, 46, 0.05) 0%, transparent 70%);
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(30px, -30px) scale(1.05);
+            }
+        }
+
+        .college-hero-content {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            z-index: 1;
+            position: relative;
+        }
+
+        .college-info {
+            z-index: 1;
+        }
+
+        .college-label {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .college-info h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .college-info h1 span {
+            background: linear-gradient(135deg, var(--accent), #b8942e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .college-facts {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .fact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1.2rem;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            border-left: 3px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .fact-item:hover {
+            transform: translateX(8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .fact-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .fact-text {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .fact-text small {
+            display: block;
+            font-weight: 400;
+            color: var(--text-light);
+            font-size: 0.82rem;
+        }
+
+        /* ===== FLOATING STATS ===== */
+        .stats-area {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            z-index: 1;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light), var(--accent));
+            background-size: 200% 100%;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+
+            0%,
+            100% {
+                background-position: 200% 0;
+            }
+
+            50% {
+                background-position: -200% 0;
+            }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 6vw, 4.5rem);
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.3rem;
+            background: linear-gradient(135deg, var(--primary), #2c2c5e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Counter animation */
+        .stat-number[data-count] {
+            transition: all 0.3s;
+        }
+
+        /* ===== ABOUT CONFERENCE (DARK) ===== */
+        .conference-section {
+            background: linear-gradient(160deg, #0d0d1a 0%, #1a1a2e 40%, #16213e 100%);
+            padding: 8rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .conference-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(100, 100, 200, 0.04) 0%, transparent 50%);
+        }
+
+        /* Subtle grid pattern */
+        .conference-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .conference-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .conference-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .conference-header .section-label {
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .conference-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .conference-header p {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .conference-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--white);
+            margin-bottom: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Animated Icon Keyframes */
+        @keyframes pulse-ring {
+            0% {
+                stroke-dashoffset: 160;
+            }
+
+            50% {
+                stroke-dashoffset: 0;
+            }
+
+            100% {
+                stroke-dashoffset: 160;
+            }
+        }
+
+        @keyframes rotate-slow {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes bounce-subtle {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        .icon-animated {
+            animation: bounce-subtle 3s ease-in-out infinite;
+        }
+
+        .icon-rotate {
+            transform-origin: center;
+            animation: rotate-slow 12s linear infinite;
+        }
+
+        .icon-pulse path,
+        .icon-pulse circle {
+            animation: pulse-ring 4s ease-in-out infinite;
+        }
+
+        /* ===== CONFERENCE PILLARS ===== */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .pillar-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.35s ease;
+        }
+
+        .pillar-card:hover {
+            background: rgba(212, 175, 55, 0.06);
+            border-color: rgba(212, 175, 55, 0.25);
+            transform: translateY(-5px);
+        }
+
+        .pillar-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .pillar-card h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pillar-card p {
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--primary);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .college-hero-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+            }
+
+            .fact-item {
+                justify-content: center;
+            }
+
+            .conference-features,
+            .pillars-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .pillars-grid {
+                margin-bottom: 0;
+            }
+
+            .college-hero {
+                min-height: auto;
+                padding: 110px 1.5rem 60px;
+            }
+
+            .conference-section {
+                padding: 5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav id="mainNav">
+        <div class="nav-container">
+            <a href="final.html" class="logo">JAI HIND COLLEGE</a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="final.html">Home</a></li>
+                <li><a href="about.html" style="color: var(--accent);">About</a></li>
+                <li class="has-dropdown">
+                    <a href="final.html#themes">Conference <span class="dropdown-arrow">&#9662;</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="callforpapers.html">Call for Papers</a></li>
+                        <li><a href="speakers.html">Speakers</a></li>
+                        <li><a href="workshop.html">Workshops</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="final.html#registration">Registration <span class="dropdown-arrow">&#9662;</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="submission.html">Submission Process</a></li>
+                        <li><a href="submission.html#publications">Publications</a></li>
+                    </ul>
+                </li>
+                <li><a href="committees.html">Committees</a></li>
+                <li class="has-dropdown">
+                    <a href="final.html#venue">Experience Mumbai <span class="dropdown-arrow">&#9662;</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="galadinner.html">Gala Dinner</a></li>
+                        <li><a href="final.html#venue">Travel &amp; Stay</a></li>
+                    </ul>
+                </li>
+                <li><a href="final.html#contact">Contact</a></li>
+                <li><a href="final.html#registration" class="nav-register-btn">Register Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========== ABOUT JAI HIND COLLEGE ========== -->
+    <section class="college-hero">
+        <div class="college-hero-content">
+            <div class="college-info fade-in">
+                <div class="college-label">Since 1948 · Mumbai, India</div>
+                <h1>Jai Hind College — <span>A Legacy of Excellence</span></h1>
+                <p style="color: var(--text-light); font-size: 1.05rem; line-height: 1.8;">
+                    Founded in 1948 by visionary teachers from Karachi, Jai Hind College is a distinguished
+                    multi-faculty institution managed by the Sind Educationists' Association. Affiliated to the
+                    University of Mumbai as an Empowered Autonomous College under UGC regulations, it is recognized as
+                    one of Mumbai's premier higher education institutions.
+                </p>
+                <p style="color: var(--text-light); font-size: 0.98rem; line-height: 1.8; margin-top: 1rem;">
+                    Aligned with NEP 2020, the college fosters a value-based, multidisciplinary learning ecosystem that
+                    integrates research, innovation, and skill development — equipping learners to thrive in an evolving
+                    global environment.
+                </p>
+
+                <div class="college-facts">
+                    <div class="fact-item">
+                        <div class="fact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="#d4af37" stroke-width="2">
+                                <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+                            </svg></div>
+                        <div class="fact-text">Founded in 1948 <small>By visionary educators from Karachi</small></div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="#d4af37" stroke-width="2">
+                                <path d="M12 2L2 12h7l-2 10 12-14h-7z" />
+                            </svg></div>
+                        <div class="fact-text">UGC Empowered Autonomous <small>Managed by Sind Educationists'
+                                Association</small></div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="#d4af37" stroke-width="2">
+                                <path d="M22 10l-10-6L2 10l10 6 10-6zM6 12v5c3 3 9 3 12 0v-5" />
+                            </svg></div>
+                        <div class="fact-text">University of Mumbai <small>Aided & Self-Financed programmes</small>
+                        </div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="#d4af37" stroke-width="2">
+                                <circle cx="11" cy="11" r="6" />
+                                <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" />
+                            </svg></div>
+                        <div class="fact-text">Research & Innovation Driven <small>NEP 2020 aligned multidisciplinary
+                                ecosystem</small></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Stats -->
+            <div class="stats-area fade-in">
+                <div class="stat-card">
+                    <div class="stat-number" data-count="75">0+</div>
+                    <div class="stat-label">Years of Legacy</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-text="true">Premier</div>
+                    <div class="stat-label">Institution in Mumbai</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-text="true">Industry</div>
+                    <div class="stat-label">Integrated Programs</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT THE CONFERENCE (DARK) ========== -->
+    <section class="conference-section">
+        <div class="conference-inner">
+            <div class="conference-header fade-in">
+                <div class="section-label">International Conference 2026</div>
+                <h2>About the Conference</h2>
+                <p>
+                    A premier hybrid academic platform bringing together global scholars, industry leaders, and
+                    policymakers to explore the transformative potential of Industry 5.0 — where human ingenuity meets
+                    intelligent systems.
+                </p>
+            </div>
+
+            <!-- Animated Icons Section -->
+            <div class="conference-features">
+                <!-- AI Card -->
+                <div class="feature-card fade-in">
+                    <div class="feature-icon icon-animated">
+                        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Brain / AI Icon -->
+                            <circle cx="40" cy="40" r="30" stroke="rgba(212,175,55,0.3)" stroke-width="1.5"
+                                fill="none" />
+                            <circle cx="40" cy="40" r="22" stroke="rgba(212,175,55,0.5)" stroke-width="1" fill="none"
+                                stroke-dasharray="4 3" />
+                            <!-- Neural nodes -->
+                            <circle cx="40" cy="28" r="3.5" fill="#d4af37" />
+                            <circle cx="30" cy="38" r="3" fill="#d4af37" opacity="0.8" />
+                            <circle cx="50" cy="38" r="3" fill="#d4af37" opacity="0.8" />
+                            <circle cx="35" cy="50" r="2.5" fill="#d4af37" opacity="0.6" />
+                            <circle cx="45" cy="50" r="2.5" fill="#d4af37" opacity="0.6" />
+                            <circle cx="40" cy="42" r="2" fill="#d4af37" opacity="0.5" />
+                            <!-- Connections -->
+                            <line x1="40" y1="28" x2="30" y2="38" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
+                            <line x1="40" y1="28" x2="50" y2="38" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
+                            <line x1="30" y1="38" x2="35" y2="50" stroke="#d4af37" stroke-width="0.8" opacity="0.4" />
+                            <line x1="50" y1="38" x2="45" y2="50" stroke="#d4af37" stroke-width="0.8" opacity="0.4" />
+                            <line x1="30" y1="38" x2="40" y2="42" stroke="#d4af37" stroke-width="0.8" opacity="0.3" />
+                            <line x1="50" y1="38" x2="40" y2="42" stroke="#d4af37" stroke-width="0.8" opacity="0.3" />
+                            <line x1="40" y1="42" x2="35" y2="50" stroke="#d4af37" stroke-width="0.8" opacity="0.3" />
+                            <line x1="40" y1="42" x2="45" y2="50" stroke="#d4af37" stroke-width="0.8" opacity="0.3" />
+                            <!-- Outer pulse ring -->
+                            <circle cx="40" cy="40" r="36" stroke="rgba(212,175,55,0.15)" stroke-width="1" fill="none"
+                                class="icon-rotate" style="transform-origin: 40px 40px;" />
+                        </svg>
+                    </div>
+                    <h3>Ethical AI</h3>
+                    <p>Exploring responsible artificial intelligence, digital transformation, and human-machine
+                        collaboration for a future that serves humanity.</p>
+                </div>
+
+                <!-- Sustainability Card -->
+                <div class="feature-card fade-in">
+                    <div class="feature-icon icon-animated" style="animation-delay: 0.5s;">
+                        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Leaf / Sustainability Icon -->
+                            <circle cx="40" cy="40" r="30" stroke="rgba(212,175,55,0.3)" stroke-width="1.5"
+                                fill="none" />
+                            <!-- Circular arrows (circular economy) -->
+                            <path d="M 28 35 A 15 15 0 0 1 52 35" stroke="#d4af37" stroke-width="2" fill="none"
+                                stroke-linecap="round" />
+                            <polygon points="52,33 55,36 49,36" fill="#d4af37" />
+                            <path d="M 52 45 A 15 15 0 0 1 28 45" stroke="#d4af37" stroke-width="2" fill="none"
+                                stroke-linecap="round" opacity="0.7" />
+                            <polygon points="28,47 25,44 31,44" fill="#d4af37" opacity="0.7" />
+                            <!-- Leaf in center -->
+                            <path d="M 40 32 Q 48 38 40 50 Q 32 38 40 32Z" stroke="#d4af37" stroke-width="1.2"
+                                fill="rgba(212,175,55,0.15)" />
+                            <line x1="40" y1="34" x2="40" y2="48" stroke="#d4af37" stroke-width="0.8" opacity="0.6" />
+                            <!-- Outer ring -->
+                            <circle cx="40" cy="40" r="36" stroke="rgba(212,175,55,0.12)" stroke-width="1" fill="none"
+                                stroke-dasharray="6 4" class="icon-rotate"
+                                style="transform-origin: 40px 40px; animation-direction: reverse;" />
+                        </svg>
+                    </div>
+                    <h3>Circular Economy</h3>
+                    <p>Advancing sustainable business practices, ESG frameworks, green innovation, and resilient
+                        strategies for a circular economic model.</p>
+                </div>
+
+                <!-- Governance Card -->
+                <div class="feature-card fade-in">
+                    <div class="feature-icon icon-animated" style="animation-delay: 1s;">
+                        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Governance / Shield Icon -->
+                            <circle cx="40" cy="40" r="30" stroke="rgba(212,175,55,0.3)" stroke-width="1.5"
+                                fill="none" />
+                            <!-- Shield -->
+                            <path d="M 40 22 L 54 29 L 54 42 Q 54 54 40 58 Q 26 54 26 42 L 26 29 Z" stroke="#d4af37"
+                                stroke-width="1.5" fill="rgba(212,175,55,0.08)" />
+                            <!-- Checkmark inside shield -->
+                            <polyline points="33,40 38,46 48,34" stroke="#d4af37" stroke-width="2.5" fill="none"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <!-- Scale lines -->
+                            <line x1="18" y1="40" x2="22" y2="40" stroke="#d4af37" stroke-width="1" opacity="0.4" />
+                            <line x1="58" y1="40" x2="62" y2="40" stroke="#d4af37" stroke-width="1" opacity="0.4" />
+                            <line x1="40" y1="18" x2="40" y2="14" stroke="#d4af37" stroke-width="1" opacity="0.4" />
+                            <!-- Outer ring -->
+                            <circle cx="40" cy="40" r="36" stroke="rgba(212,175,55,0.12)" stroke-width="1" fill="none"
+                                stroke-dasharray="2 6" class="icon-rotate" style="transform-origin: 40px 40px;" />
+                        </svg>
+                    </div>
+                    <h3>Resilient Governance</h3>
+                    <p>Building adaptive leadership frameworks, ethical governance models, and inclusive institutional
+                        strategies for the Industry 5.0 era.</p>
+                </div>
+            </div>
+
+            <!-- Conference Focus Pillars -->
+            <div class="pillars-grid">
+                <div class="pillar-card fade-in">
+                    <div class="pillar-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+                            stroke="#d4af37" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10" />
+                            <path
+                                d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg></div>
+                    <h4>Hybrid Platform</h4>
+                    <p>Attend in-person at Jai Hind College or join virtually — a truly global academic experience.</p>
+                </div>
+                <div class="pillar-card fade-in">
+                    <div class="pillar-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+                            stroke="#d4af37" stroke-width="1.5">
+                            <path d="M17 18a5 5 0 0 0-10 0" />
+                            <circle cx="12" cy="10" r="4" />
+                            <circle cx="18" cy="14" r="3" />
+                            <circle cx="6" cy="14" r="3" />
+                        </svg></div>
+                    <h4>Global Scholars</h4>
+                    <p>Distinguished speakers from Oxford, Trinity, Bristol, IIMs, and leading industry figures
+                        worldwide.</p>
+                </div>
+                <div class="pillar-card fade-in">
+                    <div class="pillar-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+                            stroke="#d4af37" stroke-width="1.5">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                            <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+                        </svg></div>
+                    <h4>Scopus Publication</h4>
+                    <p>Selected papers published in Scopus-indexed and ABDC-ranked journals with international
+                        recognition.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">JAI HIND COLLEGE</div>
+            <p>Empowered Autonomous Status | NAAC A Grade</p>
+            <div class="social-links">
+                <a href="#">LinkedIn</a>
+                <a href="#">Twitter</a>
+                <a href="#">Facebook</a>
+            </div>
+            <p>&copy; 2026 International Conference on Industry 5.0. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const parentLi = link.closest('.has-dropdown');
+                if (parentLi && window.innerWidth <= 1100) {
+                    if (link.parentElement === parentLi) {
+                        e.preventDefault();
+                        document.querySelectorAll('.has-dropdown.open').forEach(dd => {
+                            if (dd !== parentLi) dd.classList.remove('open');
+                        });
+                        parentLi.classList.toggle('open');
+                        return;
+                    }
+                }
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Nav scroll shadow
+        window.addEventListener('scroll', () => {
+            document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Intersection Observer for fade-in
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Counter Animation for Stats
+        function animateCounter(el, target) {
+            let current = 0;
+            const duration = 2000;
+            const step = target / (duration / 16);
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                el.textContent = Math.floor(current) + '+';
+            }, 16);
+        }
+
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const count = parseInt(el.dataset.count);
+                    if (count) {
+                        animateCounter(el, count);
+                    }
+                    statObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-number[data-count]').forEach(el => statObserver.observe(el));
+    </script>
+</body>
+
+</html>
